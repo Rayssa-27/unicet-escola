@@ -7,6 +7,9 @@ const disciplinaRoutes = require('./src/routes/disciplinaRoutes');
 const matriculaRoutes = require('./src/routes/MatriculaRoutes');
 const professorRoutes = require('./src/routes/ProfessorRoutes');
 const notaRoutes = require('./src/routes/NotaRoutes');
+const turmaRoutes = require('./src/routes/TurmaRoutes');
+const frequenciaRoutes = require('./src/routes/FrequenciaRoutes');
+
 
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocument = require('./swagger-output.json');
@@ -22,6 +25,9 @@ app.use('/disciplinas', disciplinaRoutes);
 app.use('/matriculas', matriculaRoutes);
 app.use('/professores', professorRoutes);
 app.use('/notas', notaRoutes);
+app.use('/turmas', turmaRoutes);
+app.use('/frequencias', frequenciaRoutes);
+
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
