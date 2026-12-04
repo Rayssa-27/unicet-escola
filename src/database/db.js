@@ -107,4 +107,13 @@ db.serialize(() => {
     )
   `);
 
+  db.run(`
+    CREATE TABLE IF NOT EXISTS laboratorios (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nome TEXT NOT NULL,
+        capacidade INTEGER NOT NULL,
+        localizacao TEXT NOT NULL,
+        disponivel INTEGER DEFAULT 1
+    )
+`);
 module.exports = db;

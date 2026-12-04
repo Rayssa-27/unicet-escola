@@ -8,6 +8,7 @@ const professorRoutes = require('./src/routes/ProfessorRoutes');
 const notaRoutes = require('./src/routes/NotaRoutes');
 const turmaRoutes = require('./src/routes/TurmaRoutes');
 const frequenciaRoutes = require('./src/routes/FrequenciaRoutes');
+const laboratorioRoutes = require('./src/routes/LaboratorioRoutes');
 
 
 const swaggerUi = require('swagger-ui-express');
