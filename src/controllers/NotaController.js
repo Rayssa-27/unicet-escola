@@ -1,4 +1,3 @@
-
 const Nota = require('../models/Nota');
 
 exports.listar = (req, res) => {

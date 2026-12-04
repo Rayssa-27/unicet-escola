@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 
-const disciplinaController = require('../controllers/disciplinaController');
+const disciplinaController = require('../controllers/DisciplinaController');
 
 router.get('/', disciplinaController.listar);
 router.get('/curso/:curso_id', disciplinaController.buscarPorCurso);

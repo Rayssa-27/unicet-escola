@@ -1,4 +1,3 @@
-
 const Professor = require('../models/Professor');
 
 exports.listar = (req, res) => {

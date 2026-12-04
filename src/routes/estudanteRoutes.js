@@ -2,10 +2,10 @@ const express = require('express');
 const router = express.Router();
 const  EstudantesController = require('../controllers/EstudanteController');
 
-router.get('/estudante', EstudantesController.listarTodos);
-router.get('/estudante/:id', EstudantesController.listarPorId);
-router.post('/estudante', EstudantesController.salvar);
-router.put('/estudante/:id', EstudantesController.editar);
-router.delete('/estudante/:id', EstudantesController.deletar);
+router.get('/', EstudantesController.listarTodos);
+router.get('/:id', EstudantesController.listarPorId);
+router.post('/', EstudantesController.salvar);
+router.put('/:id', EstudantesController.editar);
+router.delete('/:id', EstudantesController.deletar);
 
 module.exports = router;
