@@ -11,8 +11,12 @@
     "http"
   ],
   "paths": {
-    "/estudante": {
+    "/estudantes/": {
       "get": {
+        "tags": [
+          "Estudantes"
+        ],
+        "summary": "Lista todos os estudantes cadastrados",
         "description": "",
         "responses": {
           "200": {
@@ -24,6 +28,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Estudantes"
+        ],
+        "summary": "Cria um novo estudante",
         "description": "",
         "parameters": [
           {
@@ -58,8 +66,12 @@
         }
       }
     },
-    "/estudante/{id}": {
+    "/estudantes/{id}": {
       "get": {
+        "tags": [
+          "Estudantes"
+        ],
+        "summary": "Busca um estudante por ID",
         "description": "",
         "parameters": [
           {
@@ -82,6 +94,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Estudantes"
+        ],
+        "summary": "Atualiza um estudante existente",
         "description": "",
         "parameters": [
           {
@@ -122,139 +138,10 @@
         }
       },
       "delete": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          }
+        "tags": [
+          "Estudantes"
         ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "404": {
-            "description": "Not Found"
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
-      }
-    },
-    "/cursos": {
-      "get": {
-        "description": "",
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
-      },
-      "post": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "nome": {
-                  "example": "any"
-                },
-                "cargaHoraria": {
-                  "example": "any"
-                },
-                "turno": {
-                  "example": "any"
-                }
-              }
-            }
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": "Created"
-          },
-          "400": {
-            "description": "Bad Request"
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
-      }
-    },
-    "/cursos/{id}": {
-      "get": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "404": {
-            "description": "Not Found"
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
-      },
-      "put": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "nome": {
-                  "example": "any"
-                },
-                "cargaHoraria": {
-                  "example": "any"
-                },
-                "turno": {
-                  "example": "any"
-                }
-              }
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "404": {
-            "description": "Not Found"
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
-      },
-      "delete": {
+        "summary": "Exclui um estudante existente",
         "description": "",
         "parameters": [
           {
@@ -279,6 +166,10 @@
     },
     "/disciplinas/": {
       "get": {
+        "tags": [
+          "Disciplinas"
+        ],
+        "summary": "Lista todas as disciplinas cadastradas",
         "description": "",
         "responses": {
           "200": {
@@ -290,6 +181,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Disciplinas"
+        ],
+        "summary": "Cria uma nova disciplina",
         "description": "",
         "parameters": [
           {
@@ -326,6 +221,10 @@
     },
     "/disciplinas/curso/{curso_id}": {
       "get": {
+        "tags": [
+          "Disciplinas"
+        ],
+        "summary": "Lista disciplinas por ID do curso",
         "description": "",
         "parameters": [
           {
@@ -347,6 +246,10 @@
     },
     "/disciplinas/{id}": {
       "get": {
+        "tags": [
+          "Disciplinas"
+        ],
+        "summary": "Busca uma disciplina por ID",
         "description": "",
         "parameters": [
           {
@@ -369,6 +272,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Disciplinas"
+        ],
+        "summary": "Atualiza uma disciplina existente",
         "description": "",
         "parameters": [
           {
@@ -409,6 +316,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Disciplinas"
+        ],
+        "summary": "Exclui uma disciplina existente",
         "description": "",
         "parameters": [
           {
@@ -433,6 +344,10 @@
     },
     "/matriculas/": {
       "get": {
+        "tags": [
+          "Matrículas"
+        ],
+        "summary": "Lista todas as matrículas cadastradas",
         "description": "",
         "responses": {
           "200": {
@@ -444,6 +359,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Matrículas"
+        ],
+        "summary": "Cria uma nova matrícula",
         "description": "",
         "parameters": [
           {
@@ -480,6 +399,10 @@
     },
     "/matriculas/estudante/{estudante_id}": {
       "get": {
+        "tags": [
+          "Matrículas"
+        ],
+        "summary": "Busca matrículas por ID do estudante",
         "description": "",
         "parameters": [
           {
@@ -501,6 +424,10 @@
     },
     "/matriculas/{id}": {
       "get": {
+        "tags": [
+          "Matrículas"
+        ],
+        "summary": "Busca uma matrícula por ID",
         "description": "",
         "parameters": [
           {
@@ -523,6 +450,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Matrículas"
+        ],
+        "summary": "Exclui uma matrícula existente",
         "description": "",
         "parameters": [
           {
@@ -547,6 +478,10 @@
     },
     "/matriculas/{id}/status": {
       "put": {
+        "tags": [
+          "Matrículas"
+        ],
+        "summary": "Atualiza o status de uma matrícula existente",
         "description": "",
         "parameters": [
           {
@@ -586,6 +521,10 @@
     },
     "/professores/": {
       "get": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Lista todos os professores cadastrados",
         "description": "",
         "responses": {
           "200": {
@@ -597,6 +536,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Cria um novo professor",
         "description": "",
         "parameters": [
           {
@@ -633,13 +576,18 @@
     },
     "/professores/{id}": {
       "get": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Busca um professor pelo ID",
         "description": "",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "description": "ID do professor"
           }
         ],
         "responses": {
@@ -655,13 +603,18 @@
         }
       },
       "put": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Atualiza um professor existente",
         "description": "",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "description": "ID do professor"
           },
           {
             "name": "body",
@@ -698,13 +651,18 @@
         }
       },
       "delete": {
+        "tags": [
+          "Professores"
+        ],
+        "summary": "Exclui um professor existente",
         "description": "",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "description": "ID do professor"
           }
         ],
         "responses": {
@@ -720,8 +678,12 @@
         }
       }
     },
-    "/notas/": {
+    "/frequencias/": {
       "get": {
+        "tags": [
+          "Frequência"
+        ],
+        "summary": "Lista todas as frequências cadastradas",
         "description": "",
         "responses": {
           "200": {
@@ -733,6 +695,165 @@
         }
       },
       "post": {
+        "tags": [
+          "Frequência"
+        ],
+        "summary": "Registra uma nova frequência",
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "matricula_id": {
+                  "example": "any"
+                },
+                "turma_id": {
+                  "example": "any"
+                },
+                "dataAula": {
+                  "example": "any"
+                },
+                "presente": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/frequencias/matricula/{matricula_id}": {
+      "get": {
+        "tags": [
+          "Frequência"
+        ],
+        "summary": "Lista frequências por ID da matrícula",
+        "description": "",
+        "parameters": [
+          {
+            "name": "matricula_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/frequencias/{id}": {
+      "put": {
+        "tags": [
+          "Frequência"
+        ],
+        "summary": "Atualiza uma frequência existente",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "matricula_id": {
+                  "example": "any"
+                },
+                "turma_id": {
+                  "example": "any"
+                },
+                "dataAula": {
+                  "example": "any"
+                },
+                "presente": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Frequência"
+        ],
+        "summary": "Exclui uma frequência existente",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/notas/": {
+      "get": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Lista todas as notas cadastradas",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Cria uma nova nota",
         "description": "",
         "parameters": [
           {
@@ -772,6 +893,10 @@
     },
     "/notas/matricula/{matricula_id}": {
       "get": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Busca notas por ID da matrícula",
         "description": "",
         "parameters": [
           {
@@ -793,6 +918,10 @@
     },
     "/notas/{id}": {
       "get": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Busca uma nota por ID",
         "description": "",
         "parameters": [
           {
@@ -815,6 +944,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Atualiza uma nota existente",
         "description": "",
         "parameters": [
           {
@@ -852,6 +985,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Notas"
+        ],
+        "summary": "Exclui uma nota existente",
         "description": "",
         "parameters": [
           {
@@ -876,24 +1013,68 @@
     },
     "/turma/": {
       "get": {
+        "tags": [
+          "Turmas"
+        ],
+        "summary": "Lista todas as turmas cadastradas",
         "description": "",
         "responses": {
-          "default": {
-            "description": ""
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
           }
         }
       },
       "post": {
+        "tags": [
+          "Turmas"
+        ],
+        "summary": "Cria uma nova turma",
         "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "codigoTurma": {
+                  "example": "any"
+                },
+                "semestre": {
+                  "example": "any"
+                },
+                "horario": {
+                  "example": "any"
+                },
+                "disciplina_id": {
+                  "example": "any"
+                },
+                "professor_id": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
         "responses": {
-          "default": {
-            "description": ""
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
           }
         }
       }
     },
     "/turma/{id}": {
       "get": {
+        "tags": [
+          "Turmas"
+        ],
+        "summary": "Busca uma turma pelo ID",
         "description": "",
         "parameters": [
           {
@@ -904,12 +1085,22 @@
           }
         ],
         "responses": {
-          "default": {
-            "description": ""
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
           }
         }
       },
       "put": {
+        "tags": [
+          "Turmas"
+        ],
+        "summary": "Atualiza uma turma existente",
         "description": "",
         "parameters": [
           {
@@ -917,15 +1108,49 @@
             "in": "path",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "codigoTurma": {
+                  "example": "any"
+                },
+                "semestre": {
+                  "example": "any"
+                },
+                "horario": {
+                  "example": "any"
+                },
+                "disciplina_id": {
+                  "example": "any"
+                },
+                "professor_id": {
+                  "example": "any"
+                }
+              }
+            }
           }
         ],
         "responses": {
-          "default": {
-            "description": ""
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
           }
         }
       },
       "delete": {
+        "tags": [
+          "Turmas"
+        ],
+        "summary": "Exclui uma turma existente",
         "description": "",
         "parameters": [
           {
@@ -936,8 +1161,14 @@
           }
         ],
         "responses": {
-          "default": {
-            "description": ""
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
           }
         }
       }

@@ -1,13 +1,17 @@
 const Nota = require('../models/Nota');
 
 exports.listar = (req, res) => {
+     // #swagger.tags = ['Notas']
+    // #swagger.summary = 'Lista todas as notas cadastradas'
     Nota.listarTodos((err, notas) => {
         if (err) return res.status(500).json({ erro: err.message });
         res.json(notas);
     });
 };
 
-exports.buscarPorId = (req, res) => {
+exports.buscarPorId = (req, res) => {   
+    // #swagger.tags = ['Notas']
+    // #swagger.summary = 'Busca uma nota por ID'   
     Nota.buscarPorId(req.params.id, (err, nota) => {
         if (err) return res.status(500).json({ erro: err.message });
         if (!nota) return res.status(404).json({ mensagem: 'Nota não encontrada' });
@@ -16,6 +20,8 @@ exports.buscarPorId = (req, res) => {
 };
 
 exports.buscarPorMatricula = (req, res) => {
+    // #swagger.tags = ['Notas']
+    // #swagger.summary = 'Busca notas por ID da matrícula'
     Nota.buscarPorMatricula(req.params.matricula_id, (err, notas) => {
         if (err) return res.status(500).json({ erro: err.message });
         res.json(notas);
@@ -23,6 +29,8 @@ exports.buscarPorMatricula = (req, res) => {
 };
 
 exports.criar = (req, res) => {
+    // #swagger.tags = ['Notas']
+    // #swagger.summary = 'Cria uma nova nota'
     const { matricula_id, disciplina_id, valor, tipoAvaliacao, dataLancamento } = req.body;
 
     if (
@@ -52,6 +60,8 @@ exports.criar = (req, res) => {
 };
 
 exports.atualizar = (req, res) => {
+    // #swagger.tags = ['Notas']
+    // #swagger.summary = 'Atualiza uma nota existente' 
     const { valor, tipoAvaliacao } = req.body;
 
     if (valor == null || !tipoAvaliacao) {
@@ -71,7 +81,9 @@ exports.atualizar = (req, res) => {
     });
 };
 
-exports.excluir = (req, res) => {
+exports.excluir = (req, res) => {       
+    // #swagger.tags = ['Notas']
+    // #swagger.summary = 'Exclui uma nota existente'   
     Nota.excluir(req.params.id, function(err) {
         if (err) return res.status(500).json({ erro: err.message });
         if (this.changes === 0) {

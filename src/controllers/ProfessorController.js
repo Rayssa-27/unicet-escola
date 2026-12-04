@@ -1,6 +1,9 @@
 const Professor = require('../models/Professor');
 
 exports.listar = (req, res) => {
+    // #swagger.tags = ['Professores']
+    // #swagger.summary = 'Lista todos os professores cadastrados'
+
     Professor.listarTodos((err, professores) => {
         if (err) return res.status(500).json({ erro: err.message });
         res.json(professores);
@@ -8,6 +11,9 @@ exports.listar = (req, res) => {
 };
 
 exports.buscarPorId = (req, res) => {
+    // #swagger.tags = ['Professores']
+    // #swagger.summary = 'Busca um professor pelo ID'
+    // #swagger.parameters['id'] = { description: 'ID do professor' }
     Professor.buscarPorId(req.params.id, (err, professor) => {
         if (err) return res.status(500).json({ erro: err.message });
         if (!professor) return res.status(404).json({ mensagem: 'Professor não encontrado' });
@@ -16,6 +22,8 @@ exports.buscarPorId = (req, res) => {
 };
 
 exports.criar = (req, res) => {
+    // #swagger.tags = ['Professores']
+    // #swagger.summary = 'Cria um novo professor'
     const { nome, email, titulacao, telefone } = req.body;
 
     if (!nome || !email || !titulacao) {
@@ -31,7 +39,11 @@ exports.criar = (req, res) => {
     });
 };
 
-exports.atualizar = (req, res) => {
+exports.atualizar = (req, res) => {  
+    // #swagger.tags = ['Professores']
+    // #swagger.summary = 'Atualiza um professor existente'
+    // #swagger.parameters['id'] = { description: 'ID do professor' }
+
     const { nome, email, titulacao, telefone } = req.body;
 
     Professor.atualizar(
@@ -47,7 +59,11 @@ exports.atualizar = (req, res) => {
     );
 };
 
-exports.excluir = (req, res) => {
+exports.excluir = (req, res) => { 
+    // #swagger.tags = ['Professores']
+    // #swagger.summary = 'Exclui um professor existente'
+    // #swagger.parameters['id'] = { description: 'ID do professor' }   
+    
     Professor.excluir(req.params.id, function(err) {
         if (err) return res.status(500).json({ erro: err.message });
         if (this.changes === 0) {

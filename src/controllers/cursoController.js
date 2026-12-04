@@ -1,91 +1,71 @@
-const db = require('../database/db');
+const Curso = require('../models/Curso');
 
-class CursoController {
-  // Listar todos os cursos
-  static listarTodos(req, res) {
-    db.all("SELECT * FROM cursos", [], (err, rows) => {
-      if (err) return res.status(500).json({ erro: err.message });
-      return res.status(200).json(rows);
+exports.listar = (req, res) => {
+    // #swagger.tags = ['Cursos']
+    // #swagger.summary = 'Lista todos os cursos cadastrados'
+    Curso.listarTodos((err, cursos) => {
+        if (err) return res.status(500).json({ erro: err.message });
+        res.status(200).json(cursos);
     });
-  }
+};
 
-  // Listar curso por ID
-  static listarPorId(req, res) {
-    const { id } = req.params;
-
-    db.get("SELECT * FROM cursos WHERE id = ?", [id], (err, row) => {
-      if (err) return res.status(500).json({ erro: err.message });
-      if (!row) return res.status(404).json({ erro: "Curso não encontrado." });
-      return res.status(200).json(row);
+exports.buscarPorId = (req, res) => {
+    // #swagger.tags = ['Cursos']
+    // #swagger.summary = 'Busca um curso por ID'
+    Curso.buscarPorId(req.params.id, (err, curso) => {
+        if (err) return res.status(500).json({ erro: err.message });
+        if (!curso) return res.status(404).json({ erro: 'Curso não encontrado.' });
+        res.status(200).json(curso);
     });
-  }
+};
 
-  // Salvar curso
-  static salvar(req, res) {
+exports.criar = (req, res) => {
+    // #swagger.tags = ['Cursos']
+    // #swagger.summary = 'Cria um novo curso'
     const { nome, cargaHoraria, turno } = req.body;
 
     if (!nome) {
-      return res.status(400).json({ erro: "O nome do curso é obrigatório." });
+        return res.status(400).json({ erro: 'O nome do curso é obrigatório.' });
     }
 
-    const sql = `
-      INSERT INTO cursos (nome, cargaHoraria, turno)
-      VALUES (?, ?, ?)
-    `;
-
-    db.run(sql, [nome, cargaHoraria, turno], function(err) {
-      if (err) return res.status(500).json({ erro: err.message });
-
-      return res.status(201).json({
-        id: this.lastID,
-        nome,
-        cargaHoraria,
-        turno
-      });
+    Curso.criar({ nome, cargaHoraria, turno }, function (err) {
+        if (err) return res.status(500).json({ erro: err.message });
+        res.status(201).json({
+            id: this.lastID,
+            nome,
+            cargaHoraria,
+            turno
+        });
     });
-  }
+};
 
-  // Editar curso
-  static editar(req, res) {
-    const { id } = req.params;
+exports.atualizar = (req, res) => {
+    // #swagger.tags = ['Cursos']
+    // #swagger.summary = 'Atualiza um curso existente'
     const { nome, cargaHoraria, turno } = req.body;
 
-    const sql = `
-      UPDATE cursos
-      SET nome = ?, cargaHoraria = ?, turno = ?
-      WHERE id = ?
-    `;
-
-    db.run(sql, [nome, cargaHoraria, turno, id], function(err) {
-      if (err) return res.status(500).json({ erro: err.message });
-      if (this.changes === 0) {
-        return res.status(404).json({ erro: "Curso não encontrado." });
-      }
-
-      return res.status(200).json({
-        id: Number(id),
-        nome,
-        cargaHoraria,
-        turno
-      });
+    Curso.atualizar(req.params.id, { nome, cargaHoraria, turno }, function (err) {
+        if (err) return res.status(500).json({ erro: err.message });
+        if (this.changes === 0) {
+            return res.status(404).json({ erro: 'Curso não encontrado.' });
+        }
+        res.status(200).json({
+            id: Number(req.params.id),
+            nome,
+            cargaHoraria,
+            turno
+        });
     });
-  }
+};
 
-  // Deletar curso
-  static deletar(req, res) {
-    const { id } = req.params;
-
-    db.run("DELETE FROM cursos WHERE id = ?", [id], function(err) {
-      if (err) return res.status(500).json({ erro: err.message });
-      if (this.changes === 0) {
-        return res.status(404).json({ erro: "Curso não encontrado." });
-      }
-
-      return res.status(200).json({
-        mensagem: "Curso removido com sucesso!"
-      });
+exports.excluir = (req, res) => {
+    // #swagger.tags = ['Cursos']
+    // #swagger.summary = 'Exclui um curso existente'
+    Curso.excluir(req.params.id, function (err) {
+        if (err) return res.status(500).json({ erro: err.message });
+        if (this.changes === 0) {
+            return res.status(404).json({ erro: 'Curso não encontrado.' });
+        }
+        res.status(200).json({ mensagem: 'Curso removido com sucesso!' });
     });
-  }
-}
-
-module.exports = CursoController;
+};

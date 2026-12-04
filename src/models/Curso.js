@@ -1,10 +1,11 @@
-class Curso {
-  constructor(id, nome, cargaHoraria, turno) {
-    this.id = id;
-    this.nome = nome;
-    this.cargaHoraria = cargaHoraria;
-    this.turno = turno;
-  }
-}
+const express = require('express');
+const router = express.Router();
+const CursoController = require('../controllers/CursoController');
 
-module.exports = Curso;
+router.get('/', CursoController.listarTodos);
+router.get('/:id', CursoController.listarPorId);
+router.post('/', CursoController.salvar);
+router.put('/:id', CursoController.editar);
+router.delete('/:id', CursoController.deletar);
+
+module.exports = router;

@@ -2,6 +2,8 @@ const db = require('../database/db');
 const Matricula = require('../models/Matricula');
 
 exports.listar = (req, res) => {
+     // #swagger.tags = ['Matrículas']
+    // #swagger.summary = 'Lista todas as matrículas cadastradas'
     db.all(`
         SELECT matriculas.*,
         estudantes.nome AS nomeEstudante,
@@ -16,6 +18,8 @@ exports.listar = (req, res) => {
 };
 
 exports.buscarPorId = (req, res) => {
+    // #swagger.tags = ['Matrículas']
+    // #swagger.summary = 'Busca uma matrícula por ID'
     db.get(
         `SELECT matriculas.*,
         estudantes.nome AS nomeEstudante,
@@ -34,6 +38,8 @@ exports.buscarPorId = (req, res) => {
 };
 
 exports.buscarPorEstudante = (req, res) => {
+    // #swagger.tags = ['Matrículas']
+    // #swagger.summary = 'Busca matrículas por ID do estudante'
     db.all(
         'SELECT * FROM matriculas WHERE estudante_id = ?',
         [req.params.estudante_id],
@@ -45,6 +51,8 @@ exports.buscarPorEstudante = (req, res) => {
 };
 
 exports.criar = (req, res) => {
+    // #swagger.tags = ['Matrículas']
+    // #swagger.summary = 'Cria uma nova matrícula'
     const { estudante_id, curso_id, numeroMatricula, dataMatricula } = req.body;
 
     const data = dataMatricula || new Date().toISOString().split('T')[0];
@@ -77,6 +85,8 @@ exports.criar = (req, res) => {
 };
 
 exports.atualizarStatus = (req, res) => {
+    // #swagger.tags = ['Matrículas']
+    // #swagger.summary = 'Atualiza o status de uma matrícula existente'
     const { status } = req.body;
 
     const statusValidos = ['ATIVA', 'TRANCADA', 'CONCLUIDA', 'CANCELADA'];
@@ -97,6 +107,8 @@ exports.atualizarStatus = (req, res) => {
 };
 
 exports.excluir = (req, res) => {
+    // #swagger.tags = ['Matrículas']
+    // #swagger.summary = 'Exclui uma matrícula existente'
     db.run(
         'DELETE FROM matriculas WHERE id = ?',
         [req.params.id],
